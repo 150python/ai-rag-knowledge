@@ -1,5 +1,4 @@
 package cn.bugstack.cjl.dev.tech.test;
-
 import com.alibaba.fastjson.JSON;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
