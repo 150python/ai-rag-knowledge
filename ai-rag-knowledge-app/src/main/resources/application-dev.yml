@@ -1,6 +1,5 @@
 server:
   port: 8090
-
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -32,8 +31,8 @@ spring:
 
   ai:
     openai:
-      base-url:
-      api-key:
+      base-url: https://api.openai.com
+      api-key: ${OPENAI_API_KEY}
       embedding-mode: text-embedding-ada-002
     ollama:
       base-url: http://8.130.37.14:11434
