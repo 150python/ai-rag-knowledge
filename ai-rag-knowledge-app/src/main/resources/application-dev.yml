@@ -31,8 +31,8 @@ spring:
 
   ai:
     openai:
-      base-url: https://api.openai.com
-      api-key: ${OPENAI_API_KEY}
+      base-url: https://apis.itedus.cn
+      api-key: sk-7DWUfPYsmm430FeE21469b9618De4b32Bc7c8357B9Ce3079
       embedding-mode: text-embedding-ada-002
     ollama:
       base-url: http://8.130.37.14:11434

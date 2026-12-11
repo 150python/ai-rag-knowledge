@@ -15,6 +15,9 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -44,16 +47,27 @@ public class OpenAiController implements IAiService {
     /**
      * curl http://localhost:8090/api/v1/openai/generate_stream?model=gpt-4o&message=1+1
      */
+//    @Override
+//    @RequestMapping(value = "generate_stream", method = RequestMethod.GET)
+//    public Flux<ChatResponse> generateStream(@RequestParam String model, @RequestParam String message) {
+//        return chatClient.stream(new Prompt(
+//                message,
+//                OpenAiChatOptions.builder()
+//                        .withModel(model)
+//                        .build()
+//        ));
+//    }
+
     @Override
     @RequestMapping(value = "generate_stream", method = RequestMethod.GET)
-    public Flux<ChatResponse> generateStream(@RequestParam String model, @RequestParam String message) {
-        return chatClient.stream(new Prompt(
-                message,
-                OpenAiChatOptions.builder()
-                        .withModel(model)
-                        .build()
-        ));
+    public Flux<ChatResponse> generateStream(
+            @RequestParam String model,
+            @RequestParam String message) {
+        return Mono.fromCallable(() -> generate(model, message))
+                .subscribeOn(Schedulers.boundedElastic())
+                .flux();
     }
+
 
     @RequestMapping(value = "generate_stream_rag", method = RequestMethod.GET)
     @Override
@@ -80,12 +94,22 @@ public class OpenAiController implements IAiService {
         messages.add(new UserMessage(message));
         messages.add(ragMessage);
 
-        return chatClient.stream(new Prompt(
+//        return chatClient.stream(new Prompt(
+//                messages,
+//                OpenAiChatOptions.builder()
+//                        .withModel(model)
+//                        .build()
+//        ));
+        Prompt prompt = new Prompt(
                 messages,
                 OpenAiChatOptions.builder()
                         .withModel(model)
                         .build()
-        ));
+        );
+
+        return Mono.fromCallable(() -> chatClient.call(prompt))
+                .subscribeOn(Schedulers.boundedElastic())
+                .flux();
     }
 
 }
