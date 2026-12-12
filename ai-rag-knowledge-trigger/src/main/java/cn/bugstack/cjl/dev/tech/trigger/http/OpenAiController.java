@@ -35,7 +35,7 @@ public class OpenAiController implements IAiService {
 
     @RequestMapping(value = "generate", method = RequestMethod.GET)
     @Override
-    public ChatResponse generate(@RequestParam String model, @RequestParam String message) {
+    public ChatResponse generate(@RequestParam("model") String model, @RequestParam("message") String message) {
         return chatClient.call(new Prompt(
                 message,
                 OpenAiChatOptions.builder()
@@ -61,8 +61,8 @@ public class OpenAiController implements IAiService {
     @Override
     @RequestMapping(value = "generate_stream", method = RequestMethod.GET)
     public Flux<ChatResponse> generateStream(
-            @RequestParam String model,
-            @RequestParam String message) {
+            @RequestParam("model") String model,
+            @RequestParam("message") String message) {
         return Mono.fromCallable(() -> generate(model, message))
                 .subscribeOn(Schedulers.boundedElastic())
                 .flux();
@@ -71,7 +71,10 @@ public class OpenAiController implements IAiService {
 
     @RequestMapping(value = "generate_stream_rag", method = RequestMethod.GET)
     @Override
-    public Flux<ChatResponse> generateStreamRag(@RequestParam String model, @RequestParam String ragTag, @RequestParam String message) {
+    public Flux<ChatResponse> generateStreamRag(
+            @RequestParam("model") String model,
+            @RequestParam("ragTag") String ragTag,
+            @RequestParam("message") String message) {
 
         String SYSTEM_PROMPT = """
                 Use the information from the DOCUMENTS section to provide accurate answers but act as if you knew this information innately.
