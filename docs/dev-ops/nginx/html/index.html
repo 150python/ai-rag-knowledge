@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AiRagKnowledge</title>
+    <title>AiRagKnowledge - By 小傅哥</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/marked.min.js"></script>
-    <script src="js/purify.min.js"></script>
-    <script src="js/highlight.min.js"></script>
-    <link rel="stylesheet" href="css/github.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js/styles/github.min.css">
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body class="h-screen flex flex-col bg-gray-50">
@@ -29,8 +29,8 @@
 
     <div class="flex-1 flex items-center gap-4">
         <select id="aiModel" class="px-3 py-2 border rounded-lg flex-1 max-w-xs">
-            <option value="ollama" model="qwen2.5:0.5b">qwen2.5:0.5b</option>
-            <option value="openai" model="gpt-6.1-sol">gpt-6.1-sol</option>
+            <option value="ollama" model="deepseek-r1:1.5b">deepseek-r1:1.5b</option>
+            <option value="openai" model="gpt-4o">gpt-4o</option>
         </select>
 
         <select id="ragSelect" class="px-3 py-2 border rounded-lg flex-1 max-w-xs">

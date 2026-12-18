@@ -15,7 +15,6 @@ services:
       - "11434:11434"
     networks:
       - my-network
-
   redis:
     image: registry.cn-hangzhou.aliyuncs.com/xfg-studio/redis:6.2
     container_name: redis
@@ -55,7 +54,7 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-
+  # 软件；https://www.postgresql.org/ftp/pgadmin/pgadmin4
   vector_db:
     image: registry.cn-hangzhou.aliyuncs.com/xfg-studio/pgvector:v0.5.0
     container_name: vector_db
@@ -80,7 +79,7 @@ services:
       retries: 10
     networks:
       - my-network
-
+      
   # pg 管理工具
   pgadmin:
     image: registry.cn-hangzhou.aliyuncs.com/xfg-studio/pgadmin4:9.1.0
