@@ -5,8 +5,9 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem@2025.3.28",
-        "/Users/fuzhengwei/Desktop",
-        "/Users/fuzhengwei/Desktop"
+        "/Users/Administrator/Desktop",
+        "/Users/Administrator/Desktop"
+
       ]
     },
     "mcp-server-computer": {

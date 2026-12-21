@@ -20,14 +20,14 @@ spring:
               url: http://127.0.0.1:8101
             mcp-server-weixin:
               url: http://127.0.0.1:8102
-#        stdio:
-#          servers-configuration: classpath:/config/mcp-servers-config-4.json
+        stdio:
+          servers-configuration: classpath:/config/mcp-servers-config-4.json
     openai:
       base-url: https://apis.itedus.cn
       api-key: sk-7DWUfPYsmm430FeE21469b9618De4b32Bc7c8357B9Ce3079
       chat:
         options:
-          model: gpt-4.1-mini
+          model: gpt-6.1-sol
       embedding-model: text-embedding-ada-002
       embedding:
         options:
