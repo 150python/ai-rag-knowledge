@@ -1,27 +1,21 @@
 server:
-  port: 8099
+  port: 8090
 
 spring:
-#  main:
-#    web-application-type: none
+  #  main:
+  #    web-application-type: none
   datasource:
+    driver-class-name: org.postgresql.Driver
     username: postgres
     password: postgres
-    url: jdbc:postgresql://8.130.37.14:15432/ai-rag-knowledge
-    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.1.109:15432/ai-rag-knowledge
     type: com.zaxxer.hikari.HikariDataSource
   ai:
     mcp:
       client:
         request-timeout: 360s
-        sse:
-          connections:
-            mcp-server-csdn:
-              url: http://127.0.0.1:8101
-            mcp-server-weixin:
-              url: http://127.0.0.1:8102
         stdio:
-          servers-configuration: classpath:/config/mcp-servers-config-4.json
+          servers-configuration: classpath:/config/mcp-servers-config.json
     openai:
       base-url: https://apis.itedus.cn
       api-key: sk-7DWUfPYsmm430FeE21469b9618De4b32Bc7c8357B9Ce3079

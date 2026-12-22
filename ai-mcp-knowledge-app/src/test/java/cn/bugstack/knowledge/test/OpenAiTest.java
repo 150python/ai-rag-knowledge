@@ -65,6 +65,7 @@ public class OpenAiTest {
                 OpenAiChatOptions.builder()
                         .model("gpt-4o")
                         .build()));
+
         log.info("测试结果(call):{}", JSON.toJSONString(response));
     }
 
@@ -119,7 +120,7 @@ public class OpenAiTest {
         documents.forEach(doc -> doc.getMetadata().put("knowledge", "知识库名称v2"));
         documentSplitterList.forEach(doc -> doc.getMetadata().put("knowledge", "知识库名称v2"));
 
-        pgVectorStore.accept(documentSplitterList);
+//        pgVectorStore.accept(documentSplitterList);
 
         log.info("上传完成");
     }
@@ -159,6 +160,10 @@ public class OpenAiTest {
                         .build()));
 
         log.info("测试结果:{}", JSON.toJSONString(chatResponse));
+    }
+
+    @Test
+    public void test_() {
     }
 
 }

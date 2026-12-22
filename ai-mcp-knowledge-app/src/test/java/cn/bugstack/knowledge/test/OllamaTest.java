@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @RunWith(SpringRunner.class)
-@SpringBootTest(properties = {
-        "spring.ai.mcp.client.enabled=false"
-})
+@SpringBootTest
 public class OllamaTest {
 
     @Resource
@@ -61,7 +59,6 @@ public class OllamaTest {
     }
 
     @Test
-
     public void test_call() {
         ChatResponse response = ollamaChatModel.call(new Prompt(
                 "1+1",

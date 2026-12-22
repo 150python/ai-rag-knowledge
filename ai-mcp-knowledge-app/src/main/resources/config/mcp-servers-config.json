@@ -1,21 +1,21 @@
 {
   "mcpServers": {
     "filesystem": {
-      "command": "npx",
+      "command": "C:/Program Files/nodejs/node.exe",
       "args": [
+        "C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js",
         "-y",
         "@modelcontextprotocol/server-filesystem@2025.3.28",
-        "/Users/Administrator/Desktop",
-        "/Users/Administrator/Desktop"
-
+        "C:/Users/Administrator/Desktop"
       ]
     },
     "mcp-server-computer": {
-      "command": "java",
+      "command": "C:/Users/Administrator/.jdks/ms-17.0.20.1/bin/java.exe",
       "args": [
+        "-Dfile.encoding=utf-8",
         "-Dspring.ai.mcp.server.stdio=true",
         "-jar",
-        "/Users/fuzhengwei/Applications/apache-maven-3.8.4/repository/cn/bugstack/mcp/mcp-server-computer/1.0.0/mcp-server-computer-1.0.0.jar"
+        "D:/java/AI_RAG/rag/mcp-server-computer/target/mcp-server-computer-0.0.1-SNAPSHOT.jar"
       ]
     }
   }
