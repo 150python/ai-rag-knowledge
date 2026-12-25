@@ -8,7 +8,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     username: postgres
     password: postgres
-    url: jdbc:postgresql://192.168.1.109:15432/ai-rag-knowledge
+    url: jdbc:postgresql://8.130.37.14:15432/ai-rag-knowledge
     type: com.zaxxer.hikari.HikariDataSource
   ai:
     mcp:

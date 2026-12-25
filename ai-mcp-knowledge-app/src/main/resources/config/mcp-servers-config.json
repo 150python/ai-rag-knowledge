@@ -12,12 +12,21 @@
     "mcp-server-computer": {
       "command": "C:/Users/Administrator/.jdks/ms-17.0.20.1/bin/java.exe",
       "args": [
-        "-Dfile.encoding=utf-8",
+        "-Dfile.encoding=UTF-8",
         "-Dspring.ai.mcp.server.stdio=true",
         "-jar",
         "D:/java/AI_RAG/rag/mcp-server-computer/target/mcp-server-computer-0.0.1-SNAPSHOT.jar"
       ]
+    },
+    "mcp-server-csdn": {
+      "command": "C:/Users/Administrator/.jdks/ms-17.0.20.1/bin/java.exe",
+      "args": [
+        "-Dfile.encoding=UTF-8",
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-jar",
+        "D:/.m2/repository/cn/bugstack/mcp/mcp-server-csdn/1.0.0/mcp-server-csdn-1.0.0.jar",
+        "--csdn.api.categories=Java场景面试宝典"
+      ]
     }
   }
 }
-
